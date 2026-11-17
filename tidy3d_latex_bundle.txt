@@ -1,0 +1,9 @@
+===== BEGIN poynting_mechanism_methods.tex =====
+
+===== END poynting_mechanism_methods.tex =====
+===== BEGIN pump_purcell_main_section.tex =====
+
+===== END pump_purcell_main_section.tex =====
+===== BEGIN pump_purcell_methods_SI.tex =====
+
+===== END pump_purcell_methods_SI.tex =====
