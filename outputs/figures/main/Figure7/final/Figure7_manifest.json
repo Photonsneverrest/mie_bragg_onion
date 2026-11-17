@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "outputs/real_material/ps_pmma_optima/selected_intact_optima.csv": "bf9235bc4e8908ac28bd2675a10010c63d95a068ec716a1d8aede932ece4ebca",
+    "outputs/real_material/ps_pmma_hollowing/selected_hollow_geometries.csv": "eff89db79cb98ea8fa45d80aeb55a3531a5a8aedc43d02fdb35bd6227f2e7eec",
+    "outputs/figures/main/Figure7/tables/melanin_fill_tradeoff.csv": "344db8e8a9a84b04e940cbac44a8fb739c3055cebdbfe94526265f978d2f8ffb"
+  },
+  "outputs": [
+    "Figure7_numerical_audit.csv",
+    "Figure7_real_material_PS_PMMA.pdf",
+    "Figure7_real_material_PS_PMMA.png",
+    "Table_SI_real_material_complete.csv",
+    "Table_SI_real_material_complete.tex",
+    "Table_main_real_material.csv",
+    "Table_main_real_material.tex",
+    "Table_melanin_tradeoff_vs_air_hollow.csv"
+  ],
+  "melanin_baseline": "selected air-hollow geometry",
+  "numerical_screening": "nonfinite only; isolated bounded single-point interpolation for figure copies"
+}
