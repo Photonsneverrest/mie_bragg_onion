@@ -1,10 +1,13 @@
-# Evidence map for material-realistic PS/PMMA section
+# Evidence map
 
-| Manuscript statement | Required evidence |
-|---|---|
-| One intact optimum is selected per design wavelength | Figure 7a; `Table_real_material_intact_optima_full.csv` |
-| The selected hollow geometry retains at least 90% backward integral, 98% spectral correlation, 90% colour performance and $\Delta E_{76}\le5$ | Figure 7b; `Table_real_material_hollowing_selection_full.csv` |
-| PS/PMMA optical constants are dispersive and not extrapolated | `run_metadata.json`; material-range validation; `Zhang2020PolymerComplexRefractiveIndices` |
-| The realistic 380 nm case is omitted because the data begin at 400 nm | Methods text; frozen config |
-| The melanin-like fill uses $n=1.75$ as a representative value, not a universal constant | Methods text; `Stavenga2015MelaninRefractiveIndex`; `Li2020SyntheticMelaninOpticalConstants` |
-| Forward attenuation is balanced against backward retention | Figure 7d; `melanin_fill_tradeoff.csv` |
+| claim                                                       | evidence                                                                     |
+|:------------------------------------------------------------|:-----------------------------------------------------------------------------|
+| Intact layer counts and diameters                           | Figure 7b; Table_main_real_material.csv; Table_SI_real_material_complete.csv |
+| Index contrast decreases from 0.1135 to 0.0969              | Table_main_real_material.csv                                                 |
+| Hollowing removes 25--46% nominal domains                   | Figure 7b; Table_main_real_material.csv                                      |
+| Backward integral retention 91.0--99.4%                     | Figure 7b; Table_main_real_material.csv                                      |
+| Spectral correlation 0.984--0.995 and DeltaE <=4.81         | Table_main_real_material.csv                                                 |
+| 470 nm selected geometry exact metrics                      | Figure 7a,b,c; Table_main_real_material.csv                                  |
+| 580 nm selected geometry exact metrics                      | Figure 7a,b,c; Table_main_real_material.csv                                  |
+| 580 nm melanin k=0.01 eligible trade-off                    | Figure 7d; Table_melanin_tradeoff_vs_air_hollow.csv                          |
+| No 470 nm melanin case satisfies both B>=0.90 and DeltaE<=5 | Figure 7d; Table_melanin_tradeoff_vs_air_hollow.csv                          |
