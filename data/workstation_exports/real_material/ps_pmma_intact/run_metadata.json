@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "scripts/real_material/run_real_material_ps_pmma_intact_sweep.py",
+    "--ps-file",
+    "RefractiveIndices/Polystyrene.txt",
+    "--pmma-file",
+    "RefractiveIndices/PolymethylMethacrylate.txt",
+    "--output-dir",
+    "outputs/real_material/ps_pmma_intact",
+    "--design-wavelengths-nm",
+    "470,540,580,620,680,760,850",
+    "--layer-counts",
+    "2,4,6,8,10,12,14,16,18,20,24,28,32,36,40,48,56,64,72,80,90,100,110,120",
+    "--wavelength-min-nm",
+    "400",
+    "--wavelength-max-nm",
+    "900",
+    "--wavelength-step-nm",
+    "1",
+    "--theta-points",
+    "721",
+    "--collection-na",
+    "1.0",
+    "--workers",
+    "8"
+  ],
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "tasks": 168,
+  "workers": 8,
+  "material_range_validated": true,
+  "extrapolation": "error"
+}

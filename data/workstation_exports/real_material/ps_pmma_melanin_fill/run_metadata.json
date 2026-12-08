@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "scripts/real_material/run_real_material_melanin_fill_sweep.py",
+    "--selected-hollow-geometries",
+    "outputs/real_material/ps_pmma_hollowing/selected_hollow_geometries.csv",
+    "--output-dir",
+    "outputs/real_material/ps_pmma_melanin_fill",
+    "--fill-n",
+    "1.75",
+    "--fill-k",
+    "0,0.001,0.003,0.01,0.03,0.1,0.3",
+    "--wavelength-min-nm",
+    "400",
+    "--wavelength-max-nm",
+    "900",
+    "--wavelength-step-nm",
+    "1",
+    "--theta-points",
+    "721",
+    "--collection-na",
+    "1.0",
+    "--workers",
+    "8"
+  ],
+  "tasks": 14,
+  "fill_n": 1.75,
+  "citation_keys": [
+    "Stavenga2015MelaninRefractiveIndex",
+    "Li2020SyntheticMelaninOpticalConstants"
+  ]
+}

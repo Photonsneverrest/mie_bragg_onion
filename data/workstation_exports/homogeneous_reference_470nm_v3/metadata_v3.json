@@ -1,0 +1,16 @@
+{
+  "angle_input_unit": "radian",
+  "theta_points": 721,
+  "hollow_layers": 110,
+  "original_layers": 120,
+  "numerical_layers_after_merge": 10,
+  "radius_nm": 11598.387096774202,
+  "diameter_um": 23.196774193548404,
+  "dA_nm": 75.80645161290322,
+  "dB_nm": 117.5,
+  "high_index_volume_fraction": 0.3981232498980204,
+  "n_eff": {
+    "volume_eps": 1.0619301867603934,
+    "bruggeman": 1.0445922874839881
+  }
+}

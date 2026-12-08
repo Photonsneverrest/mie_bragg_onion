@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "scripts/real_material/run_real_material_hollowing_sweep.py",
+    "--optima",
+    "outputs/real_material/ps_pmma_optima/selected_intact_optima.csv",
+    "--output-dir",
+    "outputs/real_material/ps_pmma_hollowing",
+    "--wavelength-min-nm",
+    "400",
+    "--wavelength-max-nm",
+    "900",
+    "--wavelength-step-nm",
+    "1",
+    "--theta-points",
+    "721",
+    "--collection-na",
+    "1.0",
+    "--workers",
+    "8"
+  ],
+  "tasks": 737,
+  "workers": 8
+}

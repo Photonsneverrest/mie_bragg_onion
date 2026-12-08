@@ -1,0 +1,5 @@
+{
+  "method": "0.75 normalized eta_C*eta_L + 0.25 normalized backward integral; ties prefer fewer layers",
+  "filter": "n_layers > 10",
+  "source": "outputs/real_material/ps_pmma_intact/intact_summary.csv"
+}
