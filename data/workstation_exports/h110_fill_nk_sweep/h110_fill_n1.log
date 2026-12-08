@@ -1,0 +1,38 @@
+
+COMMAND:
+/home/schwarzn/wslwork/bragg_onion_env/bin/python /home/schwarzn/wslwork/mie_bragg_onion/scripts/run_hollow_absorption_sweep.py --output-dir /mnt/d/Rocca/MieScattering/outputs/h110_fill_nk_sweep/h110_fill_n1 --design-wavelength-nm 470 --n-A 1.55 --n-B 1.0 --n-layers 120 --n-medium 1.0 --hollow-layers 110 --selected-hollow-layers 110 --absorber-n 1 --absorber-k 0.0003,0.0005,0.001,0.002,0.003,0.004,0.005,0.0075,0.01,0.015,0.02 --absorber-layer-counts 0 --wavelength-min-nm 380 --wavelength-max-nm 780 --wavelength-step-nm 1 --theta-points 721 --collection-na 1 --workers 8 --manifest-only
+
+Quarter-wave thicknesses: A=75.806452 nm, B=117.500000 nm
+Predicted outer diameter: 23.196774 um (23196.774 nm)
+Tasks: 23; LayerSubstitution=(layer_indices: 'tuple[int, ...]', material: 'Dispersion', name: 'str' = 'layer_substitution') -> None
+
+COMMAND:
+/home/schwarzn/wslwork/bragg_onion_env/bin/python /home/schwarzn/wslwork/mie_bragg_onion/scripts/run_hollow_absorption_sweep.py --output-dir /mnt/d/Rocca/MieScattering/outputs/h110_fill_nk_sweep/h110_fill_n1 --design-wavelength-nm 470 --n-A 1.55 --n-B 1.0 --n-layers 120 --n-medium 1.0 --hollow-layers 110 --selected-hollow-layers 110 --absorber-n 1 --absorber-k 0.0003,0.0005,0.001,0.002,0.003,0.004,0.005,0.0075,0.01,0.015,0.02 --absorber-layer-counts 0 --wavelength-min-nm 380 --wavelength-max-nm 780 --wavelength-step-nm 1 --theta-points 721 --collection-na 1 --workers 8
+
+Quarter-wave thicknesses: A=75.806452 nm, B=117.500000 nm
+Predicted outer diameter: 23.196774 um (23196.774 nm)
+Tasks: 23; LayerSubstitution=(layer_indices: 'tuple[int, ...]', material: 'Dispersion', name: 'str' = 'layer_substitution') -> None
+1 calculated
+7 calculated
+6 calculated
+4 calculated
+3 calculated
+5 calculated
+0 calculated
+2 calculated
+8 calculated
+10 calculated
+9 calculated
+13 calculated
+11 calculated
+14 calculated
+12 calculated
+15 calculated
+17 calculated
+16 calculated
+18 calculated
+19 calculated
+21 calculated
+22 calculated
+20 calculated
+Rows=46; hours=0.17

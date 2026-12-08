@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 
 D = Path('/mnt/d/Rocca/MieScattering/outputs')
-SOURCES = [D/'hollow_absorption_470nm_fine', D/'hollow_absorption_470nm_h110_fine',
+SOURCES = [D/'h110_fill_nk_sweep', D/'hollow_absorption_470nm_fine', D/'hollow_absorption_470nm_h110_fine',
            D/'hollowing_580nm_nA1p129', D/'homogeneous_reference_470nm_v3',
            Path.home()/'wslwork/mie_bragg_onion/outputs/real_material']
 OUT = Path('data/workstation_exports')
