@@ -1,0 +1,18 @@
+{
+  "case": "L027_balanced_nA1p90_nB1p50",
+  "polarization": "Ex",
+  "resonance_frequency_hz": 632742457605409.9,
+  "resonance_wavelength_nm": 473.7985485193349,
+  "Q": 2725.3775087990207,
+  "resonance_error": 0.01572340229940943,
+  "relative_amplitude": 1.0,
+  "Veff_um3": 0.007008436578428315,
+  "Veff_in_lambda_over_n_cubed": 0.4519608041599261,
+  "Purcell_max_ideal": 458.2341087801684,
+  "center_orientation_overlap": 1.0000000234065223,
+  "Purcell_center_oriented_on_resonance": 458.2341195058353,
+  "Purcell_center_oriented_at_design_470nm": 0.23599930756805557,
+  "mode_monitor_interval_space": 3,
+  "mode_monitor_span_um": 4.169976503759399,
+  "caveat": "Standard energy-density Veff estimate; open leaky resonators may require generalized quasinormal-mode volume."
+}

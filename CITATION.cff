@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the archived release (Zenodo DOI) and the article."
+title: "mie_bragg_onion: data and code for 'Colour limits of Bragg onions'"
+type: software
+version: 1.0.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/Photonsneverrest/mie_bragg_onion"
+authors:
+  - family-names: Rocca Schwarz
+    given-names: Niklas
+    affiliation: "Adolphe Merkle Institute, University of Fribourg"
+  - family-names: Steiner
+    given-names: Ullrich
+    affiliation: "Adolphe Merkle Institute, University of Fribourg"
+    orcid: "https://orcid.org/0000-0001-5936-339X"
+  - family-names: Dodero
+    given-names: Andrea
+    affiliation: "Adolphe Merkle Institute, University of Fribourg"
+    orcid: "https://orcid.org/0000-0002-1413-8508"
+  - family-names: Saba
+    given-names: Matthias
+    affiliation: "Adolphe Merkle Institute, University of Fribourg"
+keywords:
+  - structural colour
+  - photonic pigments
+  - Bragg onion
+  - multilayer Mie theory
+  - colorimetry

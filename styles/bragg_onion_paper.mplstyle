@@ -1,0 +1,52 @@
+# Bragg onions paper: one style sheet for every main and SI figure.
+# Sizes are true print sizes: figures are drawn at 170 mm (double column) or 85 mm (single column)
+# width and included at 100 % (\linewidth), so 7 pt here is 7 pt in the PDF.
+font.family: sans-serif
+font.sans-serif: Arial, Helvetica, Liberation Sans, DejaVu Sans
+font.size: 7
+axes.labelsize: 7
+axes.titlesize: 7
+axes.titleweight: normal
+axes.titlepad: 3
+xtick.labelsize: 6.5
+ytick.labelsize: 6.5
+legend.fontsize: 6
+legend.title_fontsize: 6.5
+legend.frameon: False
+legend.handlelength: 1.6
+legend.borderaxespad: 0.3
+mathtext.fontset: custom
+mathtext.rm: Liberation Sans
+mathtext.it: Liberation Sans:italic
+mathtext.bf: Liberation Sans:bold
+mathtext.sf: Liberation Sans
+mathtext.default: it
+axes.unicode_minus: True
+axes.linewidth: 0.6
+axes.spines.top: False
+axes.spines.right: False
+axes.labelpad: 2.5
+axes.grid: False
+axes.prop_cycle: cycler('color', ['0072B2', 'D55E00', '009E73', 'CC79A7', 'E69F00', '56B4E9', 'F0E442', '000000'])
+xtick.major.width: 0.6
+ytick.major.width: 0.6
+xtick.minor.width: 0.4
+ytick.minor.width: 0.4
+xtick.major.size: 2.5
+ytick.major.size: 2.5
+xtick.minor.size: 1.5
+ytick.minor.size: 1.5
+xtick.direction: out
+ytick.direction: out
+lines.linewidth: 1.0
+lines.markersize: 3.2
+lines.markeredgewidth: 0.5
+patch.linewidth: 0.5
+grid.linewidth: 0.4
+grid.alpha: 0.25
+figure.dpi: 150
+savefig.dpi: 600
+savefig.bbox: standard
+pdf.fonttype: 42
+ps.fonttype: 42
+image.cmap: magma

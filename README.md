@@ -51,6 +51,20 @@ NA-based collection integration, colour analysis, parameter sweeps, and near-fie
 
 ---
 
+## Paper: "Colour limits of Bragg onions"
+
+This repository is the reproducibility archive of the article *Colour limits of Bragg onions*
+(N. Rocca Schwarz, U. Steiner, A. Dodero, M. Saba). Release **v1.0.0** is archived on Zenodo
+(DOI: *to be added after the release*).
+
+* how to regenerate every figure and table: [`docs/paper/REPRODUCE.md`](docs/paper/REPRODUCE.md)
+* figure provenance: [`docs/paper/FIGURE_MANIFEST.csv`](docs/paper/FIGURE_MANIFEST.csv)
+* compact paper data: `data/paper/` (optima, sensitivity, screened hollowing, Tidy3D maps, pump/Purcell) and `data/workstation_exports/`
+* data that is too large or still missing: [`docs/paper/DATA_NOT_IN_REPO.md`](docs/paper/DATA_NOT_IN_REPO.md)
+* how to cite: [`CITATION.cff`](CITATION.cff)
+
+---
+
 ## Installation
 
 ### 1) Core package
