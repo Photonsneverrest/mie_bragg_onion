@@ -117,7 +117,7 @@ def main():
         lambda g: (g.back_int + g.fwd_int)[g.hollow_layers == 0].iloc[0]).reindex(r.design_nm).to_numpy()
     r.sort_values(["design_nm", "remaining_A"]).to_csv(a.out / "hollowing_retention_screened.csv", index=False)
     pd.DataFrame(audit).to_csv(a.out / "hollowing_screening_audit.csv", index=False)
-    pd.concat(spectra).to_csv(a.out / "hollowing_spectra_screened.csv.gz", index=False)
+    pd.concat(spectra).to_csv(a.out / "hollowing_spectra_screened.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     thr = []
     for d, g in r.groupby("design_nm"):
         for t in (0.5, 0.8, 0.9):

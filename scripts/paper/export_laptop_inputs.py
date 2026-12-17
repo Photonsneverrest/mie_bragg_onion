@@ -56,7 +56,7 @@ def export_optima(p1: Path):
             for w, q, qs, qa in zip(x["wavelengths_nm"], x["q_collected_geom"], x["qsca"], x["qabs"]):
                 rows.append(dict(design_nm=float(d["target_wavelength_nm"]), direction=direction,
                                  wavelength_nm=float(w), q_collected=float(q), qsca=float(qs), qabs=float(qa)))
-    pd.DataFrame(rows).to_csv(o / "ideal_optima_spectra_721theta.csv.gz", index=False)
+    pd.DataFrame(rows).to_csv(o / "ideal_optima_spectra_721theta.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
 
 
 def export_sensitivity(p1: Path):
