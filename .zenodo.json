@@ -3,7 +3,7 @@
   "upload_type": "software",
   "description": "Multilayer Lorenz-Mie (python-scattnlay) tools, compact exported data, passivity screening and figure scripts that reproduce all figures and tables of the article \"Colour limits of Bragg onions\" (Rocca Schwarz, Steiner, Dodero, Saba). See README.md and docs/paper/REPRODUCE.md. Raw optimisation and FDTD outputs that are too large for this archive are listed in docs/paper/DATA_NOT_IN_REPO.md.",
   "creators": [
-    {"name": "Rocca Schwarz, Niklas", "affiliation": "Adolphe Merkle Institute, University of Fribourg"},
+    {"name": "Rocca Schwarz, Niklas", "affiliation": "Adolphe Merkle Institute, University of Fribourg", "orcid": "0009-0004-3551-4535"},
     {"name": "Steiner, Ullrich", "affiliation": "Adolphe Merkle Institute, University of Fribourg", "orcid": "0000-0001-5936-339X"},
     {"name": "Dodero, Andrea", "affiliation": "Adolphe Merkle Institute, University of Fribourg", "orcid": "0000-0002-1413-8508"},
     {"name": "Saba, Matthias", "affiliation": "Adolphe Merkle Institute, University of Fribourg"}
