@@ -104,8 +104,8 @@ def main():
             ok = np.isfinite(qb) & np.isfinite(qf)
             rows.append(dict(design_nm=design, hollow_layers=int(h), remaining_A=remA, n_flagged=int(bad.sum()),
                              n_masked=int((~ok).sum()),
-                             back_int_raw=np.trapezoid(qb_raw, wl), fwd_int_raw=np.trapezoid(qf_raw, wl),
-                             back_int=np.trapezoid(qb[ok], wl[ok]), fwd_int=np.trapezoid(qf[ok], wl[ok])))
+                             back_int_raw=np.trapz(qb_raw, wl), fwd_int_raw=np.trapz(qf_raw, wl),
+                             back_int=np.trapz(qb[ok], wl[ok]), fwd_int=np.trapz(qf[ok], wl[ok])))
             spectra.append(pd.DataFrame(dict(design_nm=design, remaining_A=remA, wavelength_nm=wl,
                                              qback=qb, qfwd=qf, flagged=bad)))
     r = pd.DataFrame(rows)
@@ -113,11 +113,16 @@ def main():
         ref = g[g.hollow_layers == 0].iloc[0]
         for c in ["back_int_raw", "fwd_int_raw", "back_int", "fwd_int"]:
             r.loc[g.index, c + "_ret"] = g[c] / ref[c]
-    r["total_int_ret"] = (r.back_int + r.fwd_int) / r.groupby("design_nm").apply(
-        lambda g: (g.back_int + g.fwd_int)[g.hollow_layers == 0].iloc[0]).reindex(r.design_nm).to_numpy()
+    ref_total = (
+        r.loc[r.hollow_layers == 0]
+        .drop_duplicates("design_nm")
+        .set_index("design_nm")
+        .eval("back_int + fwd_int")
+    )
+    r["total_int_ret"] = (r.back_int + r.fwd_int) / r.design_nm.map(ref_total)
     r.sort_values(["design_nm", "remaining_A"]).to_csv(a.out / "hollowing_retention_screened.csv", index=False)
     pd.DataFrame(audit).to_csv(a.out / "hollowing_screening_audit.csv", index=False)
-    pd.concat(spectra).to_csv(a.out / "hollowing_spectra_screened.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    pd.concat(spectra).to_csv(a.out / "hollowing_spectra_screened.csv.gz", index=False, compression={"method": "gzip", "mtime": 0}, lineterminator="\n")
     thr = []
     for d, g in r.groupby("design_nm"):
         for t in (0.5, 0.8, 0.9):
