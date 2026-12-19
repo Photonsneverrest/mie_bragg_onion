@@ -12,6 +12,7 @@ Usage (paths as on the author's laptop, Windows OneDrive mounted in WSL or stage
 
 Inputs below --p1-root
   Simulation/MIE_Computation/Scattnlay_BraggOnion/outputs/run_secondary_sweep_02/df_best_cases.parquet
+  Simulation/MIE_Computation/Scattnlay_BraggOnion/outputs/run_secondary_sweep_02/df_all.parquet
   Simulation/MIE_Computation/Scattnlay_BraggOnion/outputs/run_secondary_sweep_02/rerun_best_cases/best_case_XXXXnm.pkl
   Simulation/MIE_Computation/Scattnlay_BraggOnion/outputs/sensitivity_analysis/<parameter>/sensitivity_<parameter>.csv
   Simulation/Tidy3D/runs/8ps/<case>/hdf5/sample.hdf5 (+ run_configuration.json)
@@ -57,6 +58,21 @@ def export_optima(p1: Path):
                 rows.append(dict(design_nm=float(d["target_wavelength_nm"]), direction=direction,
                                  wavelength_nm=float(w), q_collected=float(q), qsca=float(qs), qabs=float(qa)))
     pd.DataFrame(rows).to_csv(o / "ideal_optima_spectra_721theta.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+
+
+SWEEP_COLS = ["case_index", "design_peak_wavelength_nm", "n_layers", "diameter_nm", "n_A", "n_B", "k",
+              "absorber_location", "L", "a", "b", "C", "hue_deg", "eta_C", "eta_L", "hex",
+              "q_collected_geom_max", "q_collected_geom_peak_wavelength_nm", "spectrum_integral"]
+
+
+def export_sweep(p1: Path):
+    """Colour table of all 22,320 optimisation tasks (181 polar angles, 380-780 nm). Used for the
+    near-optimal candidates in Figure 2a and to re-derive the d_opt ranking of Table S1."""
+    o = OUT / "ideal_optima"; o.mkdir(parents=True, exist_ok=True)
+    d = pd.read_parquet(p1 / MIE / "run_secondary_sweep_02/df_all.parquet")[SWEEP_COLS].copy()
+    d["d_opt"] = np.hypot(1 - d.eta_C.clip(upper=1), 1 - d.eta_L.clip(upper=1))
+    d.to_csv(o / "optimisation_sweep_colours.csv.gz", index=False, float_format="%.6g",
+             compression={"method": "gzip", "mtime": 0})
 
 
 def export_sensitivity(p1: Path):
@@ -110,9 +126,10 @@ def export_pump_purcell(p1: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--p1-root", type=Path, required=True)
-    ap.add_argument("--only", nargs="*", default=["optima", "sensitivity", "poynting", "pump"])
+    ap.add_argument("--only", nargs="*", default=["optima", "sweep", "sensitivity", "poynting", "pump"])
     a = ap.parse_args()
     if "optima" in a.only: export_optima(a.p1_root)
+    if "sweep" in a.only: export_sweep(a.p1_root)
     if "sensitivity" in a.only: export_sensitivity(a.p1_root)
     if "poynting" in a.only: export_poynting(a.p1_root)
     if "pump" in a.only: export_pump_purcell(a.p1_root)

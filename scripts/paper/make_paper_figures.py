@@ -101,6 +101,8 @@ def fig1(out: Path):
 RM_CSV = REPO / "src/bragg_onion/rosch_macadam_max_chroma_per_hue_1deg.csv"
 OPT_CSV = P / "ideal_optima/ideal_optima_parameters.csv"
 OPT_SPEC = P / "ideal_optima/ideal_optima_spectra_721theta.csv.gz"
+SWEEP_CSV = P / "ideal_optima/optimisation_sweep_colours.csv.gz"
+LAM_MARKER = {380: "o", 470: "s", 540: "D", 580: "^", 620: "v", 680: "p", 760: "h", 850: "<"}
 
 
 def _locus_at(rm, hue):
@@ -117,25 +119,55 @@ def fig2(out: Path):
     A = fig.add_axes([0.07, 0.11, 0.42, 0.86])
     B = fig.add_axes([0.6, 0.7, 0.39, 0.27])
     C = fig.add_axes([0.6, 0.11, 0.39, 0.29])
-    # a) a*b* plane
+    # a) a*b* plane: locus, near-optimal candidates (trails), optima (stars) linked to their locus point
     a_l = np.r_[rm.a_smooth, rm.a_smooth.iloc[0]]; b_l = np.r_[rm.b_smooth, rm.b_smooth.iloc[0]]
-    A.plot(a_l, b_l, color="0.55", lw=0.6, zorder=1)
-    A.scatter(rm.a_smooth[::6], rm.b_smooth[::6], c=list(rm.hex_smooth[::6]), s=7, lw=0, zorder=2)
+    A.plot(a_l, b_l, color="0.45", lw=0.7, zorder=1)
+    lk = rm[(rm.hue_deg.round() % 10) == 0]
+    A.scatter(lk.a_smooth, lk.b_smooth, c=list(lk.hex_smooth), s=13, lw=0.3, edgecolors="0.3", zorder=2)
     for r in (25, 50, 75, 100, 125):
-        A.add_patch(Circle((0, 0), r, fc="none", ec="0.88", lw=0.4, zorder=0))
+        A.add_patch(Circle((0, 0), r, fc="none", ec="0.88", lw=0.4, ls=(0, (2, 2)), zorder=0))
     A.axhline(0, color="0.8", lw=0.4, zorder=0); A.axvline(0, color="0.8", lw=0.4, zorder=0)
+    sweep = pd.read_csv(SWEEP_CSV)
+    # isolated-spike tasks (Q_back > 1 anywhere) are numerical artefacts and are not shown
+    sweep = sweep[sweep.q_collected_geom_max <= 1.0]
+    def alpha(eta_l):
+        return float(np.clip(0.2 + 0.8 * eta_l, 0.2, 1.0))
+    # trail: for every index ratio n_A/n_B of the grid, the best candidate (over N, kappa, absorber)
+    for _, r in opt.iterrows():
+        lam = int(r.design_peak_wavelength_nm)
+        g = sweep[np.isclose(sweep.design_peak_wavelength_nm, lam)]
+        trail = g.loc[g.groupby("n_A").d_opt.idxmin()].sort_values("n_A")
+        A.plot(trail.a, trail.b, color=LC[lam], lw=0.45, alpha=0.6, zorder=3)
+        for _, c in trail.iterrows():
+            A.scatter([c.a], [c.b], s=11, marker=LAM_MARKER[lam], c=[c.hex], alpha=alpha(c.eta_L), lw=0.25,
+                      edgecolors="0.25", zorder=3)
     for _, r in opt.iterrows():
         lam = int(r.design_peak_wavelength_nm); loc = _locus_at(rm, r.hue_deg)
-        A.plot([r.a, loc.a_smooth], [r.b, loc.b_smooth], color="0.6", lw=0.5, ls=":", zorder=2)
+        A.plot([r.a, loc.a_smooth], [r.b, loc.b_smooth], color="0.35", lw=0.6, ls=(0, (1.5, 1.5)), zorder=4)
         flagged = lam == 850
-        A.scatter([r.a], [r.b], s=30, marker="o", c=[r.hex], edgecolors=("#C00000" if flagged else "k"),
-                  linewidths=0.9 if flagged else 0.6, zorder=4)
-        ang = np.arctan2(r.b, r.a)
-        A.text(r.a + 11 * np.cos(ang), r.b + 11 * np.sin(ang), f"{lam}" + ("$^\\dagger$" if flagged else ""),
-               ha="center", va="center", fontsize=6, zorder=5)
+        A.scatter([r.a], [r.b], s=70, marker="*", c=[r.hex], edgecolors=("#C00000" if flagged else "k"),
+                  linewidths=0.8 if flagged else 0.5, zorder=5)
+        # label sits on the link line, just outside the star, towards the locus
+        da, db = loc.a_smooth - r.a, loc.b_smooth - r.b; nrm = np.hypot(da, db)
+        A.text(r.a + 15 * da / nrm, r.b + 15 * db / nrm, f"{lam}" + ("$^\\dagger$" if flagged else ""),
+               ha="center", va="center", fontsize=6, zorder=6,
+               bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
     A.set(xlim=(-180, 150), ylim=(-140, 150), xlabel="$a^*$", ylabel="$b^*$", aspect="equal")
-    A.text(0.02, 0.02, "grey line: Rösch–MacAdam maximum-chroma locus\ndotted: hue-matched optimal colour", transform=A.transAxes, fontsize=5.6, color="0.35")
-    ps.panel_label(A, "a")
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], ls="-", color="0.45", marker="o", ms=3.5, mfc="#4C9BE8", mec="0.3", mew=0.3, lw=0.7),
+         Line2D([], [], ls="none", marker="*", ms=7, mfc="0.6", mec="k", mew=0.5),
+         Line2D([], [], ls=(0, (1.5, 1.5)), color="0.35", lw=0.6),
+         Line2D([], [], ls="none", marker="o", ms=3, mfc="0.5", mec="none", alpha=0.6)]
+    A.legend(h, ["Rösch–MacAdam locus", "optimum (best $d_\\mathrm{opt}$)", "to hue-matched optimal colour",
+                 "best per $n_A/n_B$ (opacity $\\propto\\eta_L$)"],
+             loc="lower left", fontsize=5.6, handlelength=1.8, borderaxespad=0.2, labelspacing=0.3)
+    mh = [Line2D([], [], ls="none", marker=LAM_MARKER[l], ms=3.2, mfc="0.55", mec="none") for l in sorted(LAM_MARKER)]
+    leg1 = A.get_legend()
+    A.legend(mh, [f"{l}" for l in sorted(LAM_MARKER)], loc="upper left",
+                           ncol=2, fontsize=5.4, title="$\\lambda_0$ (nm)", title_fontsize=5.6, handletextpad=0.1,
+                           columnspacing=0.5, labelspacing=0.25, borderaxespad=0.2)
+    A.add_artist(leg1)
+    ps.panel_label(A, "a", x=-0.1, y=1.0)
     # b) eta_C and eta_L + swatches + parameters
     x = np.arange(len(opt))
     B.axhline(1, color="0.6", lw=0.5, ls="--")
@@ -170,14 +202,16 @@ def fig2(out: Path):
         C.axvline(lam, color=LC[lam], lw=0.5, ls=":")
         if s.empty:
             continue
-        C.plot(s.wavelength_nm, s.q_collected, color=LC[lam], lw=0.8)
+        k = float(opt[np.isclose(opt.design_peak_wavelength_nm, lam)].k.iloc[0])
+        s = _screen_spec(s.rename(columns={"q_collected": "q_collected_geom"}), lossless=(k == 0))
+        C.plot(s.wavelength_nm, s.q_collected_geom, color=LC[lam], lw=0.8)
     for lam in sorted(LC):
         C.text(lam, 1.02, f"{lam}" + ("$^\\dagger$" if lam == 850 else ""), color=LC[lam], ha="center", va="bottom", fontsize=5.4,
                transform=C.get_xaxis_transform(), rotation=0)
     C.axvspan(300, 380, color="0.93", lw=0); C.axvspan(780, 860, color="0.93", lw=0)
     C.set(xlim=(300, 865), ylim=(0, 0.52), xlabel="wavelength (nm)", ylabel="$Q_\\mathrm{back}$")
     ps.panel_label(C, "c", x=-0.15, y=1.06)
-    ps.save(fig, out, f"{SCRIPT}:fig2", rel(RM_CSV, OPT_CSV, OPT_SPEC))
+    ps.save(fig, out, f"{SCRIPT}:fig2", rel(RM_CSV, OPT_CSV, OPT_SPEC, SWEEP_CSV))
 
 
 # ----------------------------------------------------------------------------------------------
