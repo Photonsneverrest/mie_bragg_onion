@@ -178,6 +178,7 @@ def fig2(out: Path):
     B.plot([], [], "o", color="0.4", mec="k", mew=0.4, label="$\\eta_C$ (chroma)")
     B.plot([], [], "s", mfc="white", mec="0.4", mew=0.9, label="$\\eta_L$ (lightness)")
     B.set(xlim=(-0.6, len(opt) - 0.4), ylim=(0, 1.08), ylabel="$\\eta_C$, $\\eta_L$")
+    B.set_yticks([0.25, 0.5, 0.75, 1.0], ["", "0.5", "", "1.0"])
     B.set_xticks(x, [f"{int(v)}" + ("$^\\dagger$" if int(v) == 850 else "") for v in opt.design_peak_wavelength_nm])
     B.tick_params(axis="x", length=0, pad=1.5)
     B.legend(loc="lower left", ncol=2, fontsize=6, borderaxespad=0.1)
@@ -190,12 +191,12 @@ def fig2(out: Path):
         kap = "–" if r.k == 0 else f"{1e3 * r.k:.2g}"
         txt = f"{int(r.n_layers)}\n{r.diameter_nm / 1e3:.1f}\n{r.n_A:.3g}\n{kap}\n{loc_lab}"
         B.text(i, -0.47, txt, ha="center", va="top", fontsize=5.8, linespacing=1.2, transform=tr, clip_on=False)
-    lab_x = -0.68
+    lab_x = -0.74
     B.text(lab_x, -0.075, "$\\lambda_0$ (nm)", ha="right", va="center", fontsize=5.8, transform=tr)
     B.text(lab_x, -0.205, "locus", ha="right", va="center", fontsize=5.8, transform=tr)
     B.text(lab_x, -0.355, "onion", ha="right", va="center", fontsize=5.8, transform=tr)
     B.text(lab_x, -0.47, "$N$\n$D$ (µm)\n$n_A/n_B$\n$10^3\\kappa$\nabsorber in", ha="right", va="top", fontsize=5.8, linespacing=1.2, transform=tr)
-    ps.panel_label(B, "b", x=-0.1, y=1.02)
+    ps.panel_label(B, "b", x=-0.13, y=0.9)
     # c) spectra
     for lam in sorted(LC):
         s = spec[(spec.design_nm == lam) & (spec.direction == "backward")].sort_values("wavelength_nm")
