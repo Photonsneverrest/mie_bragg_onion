@@ -1,0 +1,61 @@
+study,reference_design_wavelength_nm,response,raw_local_slope,reported_local_sensitivity,coefficient_definition,fit_points,local_fit_r_squared
+absorption,380,C,,,response per +10% parameter change,1,
+absorption,580,C,-972.3474058699837,-0.9723474058699838,response per Delta k = 1e-3,3,0.8672182911067055
+absorption,620,C,,,response per +10% parameter change,1,
+absorption,760,C,,,response per +10% parameter change,1,
+absorption,380,L,,,response per +10% parameter change,1,
+absorption,580,L,-3985.8092559951947,-3.985809255995195,response per Delta k = 1e-3,3,0.9465362887704213
+absorption,620,L,,,response per +10% parameter change,1,
+absorption,760,L,,,response per +10% parameter change,1,
+absorption,380,hue_deg,,,response per +10% parameter change,1,
+absorption,580,hue_deg,-8474.622815888744,-8.474622815888745,response per Delta k = 1e-3,3,0.9853805153090686
+absorption,620,hue_deg,,,response per +10% parameter change,1,
+absorption,760,hue_deg,,,response per +10% parameter change,1,
+illumination,380,C,0.06164706194115102,0.6164706194115102,response per +10 degree illumination-angle change,3,1.0
+illumination,580,C,-0.8738409112764807,-8.738409112764806,response per +10 degree illumination-angle change,3,1.0
+illumination,620,C,-0.4340178662235746,-4.340178662235746,response per +10 degree illumination-angle change,3,1.0
+illumination,760,C,0.7781048884716597,7.781048884716597,response per +10 degree illumination-angle change,3,1.0
+illumination,380,L,0.2503528284472396,2.503528284472396,response per +10 degree illumination-angle change,3,1.0
+illumination,580,L,0.22258635060332382,2.2258635060332383,response per +10 degree illumination-angle change,3,1.0
+illumination,620,L,0.5737932738210658,5.737932738210658,response per +10 degree illumination-angle change,3,1.0
+illumination,760,L,0.8891538305005647,8.891538305005648,response per +10 degree illumination-angle change,3,1.0
+illumination,380,hue_deg,-0.05079752358561221,-0.507975235856122,response per +10 degree illumination-angle change,3,1.0
+illumination,580,hue_deg,2.344597074347047,23.44597074347047,response per +10 degree illumination-angle change,3,1.0
+illumination,620,hue_deg,0.5114457170174659,5.114457170174659,response per +10 degree illumination-angle change,3,1.0
+illumination,760,hue_deg,0.6237754109812931,6.237754109812931,response per +10 degree illumination-angle change,3,1.0
+index,380,C,53.648306865950005,5.364830686595001,response per +10% parameter change,5,0.8408823648864474
+index,580,C,-11.457892506389925,-1.1457892506389926,response per +10% parameter change,4,0.18685604436392056
+index,620,C,-17.736004690043558,-1.7736004690043559,response per +10% parameter change,5,0.8733530370558801
+index,760,C,0.2538792731193179,0.02538792731193179,response per +10% parameter change,5,0.007827839593887775
+index,380,L,60.6838048963091,6.06838048963091,response per +10% parameter change,5,0.9997112878986851
+index,580,L,166.02884167511547,16.602884167511547,response per +10% parameter change,4,0.9583669968562075
+index,620,L,37.49740670540999,3.7497406705409997,response per +10% parameter change,5,0.9683667614987393
+index,760,L,29.926840728636364,2.9926840728636366,response per +10% parameter change,5,0.999298457962966
+index,380,hue_deg,-22.837337108296108,-2.283733710829611,response per +10% parameter change,5,0.8449124493027917
+index,580,hue_deg,-88.89360775712096,-8.889360775712097,response per +10% parameter change,4,0.9650022981550781
+index,620,hue_deg,0.39483004583793974,0.039483004583793974,response per +10% parameter change,5,0.0019011274458119454
+index,760,hue_deg,30.64618065458977,3.064618065458977,response per +10% parameter change,5,0.9972024989412029
+medium,380,C,-12.14760276852984,-1.2147602768529842,response per +10% parameter change,3,0.9745320890098093
+medium,580,C,-10.500021256530543,-1.0500021256530543,response per +10% parameter change,3,0.5759707621903494
+medium,620,C,-99.25554900242878,-9.92555490024288,response per +10% parameter change,3,0.9972926633388759
+medium,760,C,-34.944714505397876,-3.4944714505397876,response per +10% parameter change,3,0.7500967555798986
+medium,380,L,-23.56433972136015,-2.356433972136015,response per +10% parameter change,3,0.997698235848378
+medium,580,L,-58.90954139037925,-5.890954139037926,response per +10% parameter change,3,0.9670924886182299
+medium,620,L,-18.30828596632939,-1.830828596632939,response per +10% parameter change,3,0.9994935003435998
+medium,760,L,33.91547098818006,3.3915470988180063,response per +10% parameter change,3,0.9777351542064895
+medium,380,hue_deg,0.5054705805798675,0.05054705805798675,response per +10% parameter change,3,0.22358521296709988
+medium,580,hue_deg,71.82353062289388,7.182353062289389,response per +10% parameter change,3,0.9528451033427761
+medium,620,hue_deg,48.328742903037735,4.832874290303774,response per +10% parameter change,3,0.9997551938957883
+medium,760,hue_deg,76.6305177611337,7.66305177611337,response per +10% parameter change,3,0.9909847735095834
+shells,380,C,4.726510631864421,0.4726510631864422,response per +10% parameter change,4,0.9904779590047457
+shells,580,C,3.8822281499784337,0.3882228149978434,response per +10% parameter change,4,0.997246702335592
+shells,620,C,3.616576207812624,0.3616576207812624,response per +10% parameter change,4,0.9977226287107676
+shells,760,C,5.897918316387719,0.5897918316387719,response per +10% parameter change,4,0.988812075097372
+shells,380,L,-2.2009716201188363,-0.22009716201188365,response per +10% parameter change,4,0.988043065948919
+shells,580,L,3.320497464545755,0.3320497464545755,response per +10% parameter change,4,0.9851725686502241
+shells,620,L,0.6305239836930562,0.06305239836930562,response per +10% parameter change,4,0.9993463450615464
+shells,760,L,-3.2193858603721814,-0.32193858603721814,response per +10% parameter change,4,0.9994685650737313
+shells,380,hue_deg,0.9316712755496932,0.09316712755496932,response per +10% parameter change,4,0.9842318212900951
+shells,580,hue_deg,2.3300016993931645,0.23300016993931646,response per +10% parameter change,4,0.8810167322333953
+shells,620,hue_deg,-1.0345030530017991,-0.10345030530017991,response per +10% parameter change,4,0.998267327826687
+shells,760,hue_deg,-0.823218788604338,-0.0823218788604338,response per +10% parameter change,4,0.9806675559099385
