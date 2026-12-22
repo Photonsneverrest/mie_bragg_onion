@@ -6,7 +6,7 @@
     {"name": "Rocca Schwarz, Niklas", "affiliation": "Adolphe Merkle Institute, University of Fribourg", "orcid": "0009-0004-3551-4535"},
     {"name": "Steiner, Ullrich", "affiliation": "Adolphe Merkle Institute, University of Fribourg", "orcid": "0000-0001-5936-339X"},
     {"name": "Dodero, Andrea", "affiliation": "Adolphe Merkle Institute, University of Fribourg", "orcid": "0000-0002-1413-8508"},
-    {"name": "Saba, Matthias", "affiliation": "Adolphe Merkle Institute, University of Fribourg"}
+    {"name": "Saba, Matthias", "affiliation": "Adolphe Merkle Institute, University of Fribourg", "orcid": "0000-0001-5281-4506"}
   ],
   "license": "GPL-3.0-or-later",
   "keywords": ["structural colour", "photonic pigments", "Bragg onion", "multilayer Mie theory", "colorimetry", "FDTD"],
