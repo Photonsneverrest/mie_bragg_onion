@@ -108,6 +108,33 @@ LAM_MARKER = {380: "o", 470: "s", 540: "D", 580: "^", 620: "v", 680: "p", 760: "
 OPT850_CORR = P / "ideal_optima/best_case_0850nm_corrected_721theta.csv"
 
 
+def _load_optima() -> pd.DataFrame:
+    """Optima of Figure 2 / Table S1. The colour of the 850 nm design is replaced by the colour of its
+    re-evaluated 721-angle spectrum with the singular wavelengths corrected (OPT850_CORR); its stored
+    optimisation colour was set by a numerical spike (Q_back = 8.5 at 626 nm). All other rows unchanged."""
+    import sys, warnings
+    sys.path.insert(0, str(REPO / "src"))
+    from bragg_onion.spectrum_colour_props import compute_color_properties
+    opt = pd.read_csv(OPT_CSV)
+    opt["colour_source"] = "optimisation (181 angles)"
+    c = pd.read_csv(OPT850_CORR)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        r = compute_color_properties(c.wl.to_numpy(float), c.q_corr.to_numpy(float), normalize_input=False)
+    lab = {**r["CIELAB"], **r["Performance in Rosch-MacAdam Solid"], **r["Hex"]}
+    L, C, h = float(lab["L"]), float(lab["C"]), float(lab["hue_deg"])
+    i = opt.index[np.isclose(opt.design_peak_wavelength_nm, 850)][0]
+    upd = dict(L=L, C=C, hue_deg=h, a=float(lab["a"]), b=float(lab["b"]),
+               eta_C=float(lab["eta_C"]), eta_L=float(lab["eta_L"]), hex=lab["hex"],
+               q_collected_geom_max=float(c.q_corr.max()), q_collected_geom_peak_wavelength_nm=float(c.wl[c.q_corr.idxmax()]),
+               spectrum_integral=float(np.trapezoid(c.q_corr, c.wl)),
+               colour_source="721 angles, singular wavelengths corrected")
+    upd["d_opt"] = float(np.hypot(1 - min(upd["eta_C"], 1), 1 - min(upd["eta_L"], 1)))
+    for k, v in upd.items():
+        opt.loc[i, k] = v
+    return opt
+
+
 def _locus_at(rm, hue):
     i = int(np.argmin(np.abs(((rm.hue_deg - hue + 180) % 360) - 180)))
     return rm.iloc[i]
@@ -115,7 +142,7 @@ def _locus_at(rm, hue):
 
 def fig2(out: Path):
     rm = pd.read_csv(RM_CSV).sort_values("hue_deg")
-    opt = pd.read_csv(OPT_CSV)
+    opt = _load_optima()
     spec = pd.read_csv(OPT_SPEC)
     W, H = ps.WIDTH_DOUBLE, 100 * ps.MM
     fig = plt.figure(figsize=(W, H))
@@ -154,7 +181,7 @@ def fig2(out: Path):
                       edgecolors="0.2", zorder=3)
     for _, r in opt.iterrows():
         lam = int(r.design_peak_wavelength_nm); loc = _locus_at(rm, r.hue_deg)
-        flagged = lam == 850
+        flagged = False
         A.plot([r.a, loc.a_smooth], [r.b, loc.b_smooth], color="0.3", lw=0.6, ls=(0, (2, 1.5)), zorder=4)
         # hue-matched point on the locus: same symbol as the design, filled with the optimal colour
         A.scatter([loc.a_smooth], [loc.b_smooth], s=46, marker=LAM_MARKER[lam], c=[loc.hex_smooth],
@@ -203,7 +230,7 @@ def fig2(out: Path):
     B.plot([], [], "s", mfc="white", mec="0.4", mew=0.9, label="$\\eta_L$ (lightness)")
     B.set(xlim=(-0.6, len(opt) - 0.4), ylim=(0, 1.08), ylabel="$\\eta_C$, $\\eta_L$")
     B.set_yticks([0.25, 0.5, 0.75, 1.0], ["", "0.5", "", "1.0"])
-    B.set_xticks(x, [f"{int(v)}" + ("$^\\dagger$" if int(v) == 850 else "") for v in opt.design_peak_wavelength_nm])
+    B.set_xticks(x, [f"{int(v)}" for v in opt.design_peak_wavelength_nm])
     B.tick_params(axis="x", length=0, pad=1.5)
     B.legend(loc="lower left", ncol=2, fontsize=6, borderaxespad=0.1)
     tr = B.transData
@@ -240,7 +267,7 @@ def fig2(out: Path):
         i = int(np.nanargmax(np.where(vis, q, np.nan)))
         C.scatter([wl[i]], [q[i]], s=16, marker=LAM_MARKER[lam], c=[LC[lam]], edgecolors="k", linewidths=0.4, zorder=5)
     for lam in sorted(LC):
-        C.text(lam, 1.02, f"{lam}" + ("$^\\dagger$" if lam == 850 else ""), color=LC[lam], ha="center", va="bottom", fontsize=5.4,
+        C.text(lam, 1.02, f"{lam}", color=LC[lam], ha="center", va="bottom", fontsize=5.4,
                transform=C.get_xaxis_transform(), rotation=0)
     C.axvspan(300, 380, color="0.93", lw=0); C.axvspan(780, 860, color="0.93", lw=0)
     C.set(xlim=(300, 865), ylim=(0, 0.52), xlabel="wavelength (nm)", ylabel="$Q_\\mathrm{back}$")
@@ -455,11 +482,11 @@ def fig5(out: Path):
     B.legend(loc="upper right")
     ps.panel_label(B, "b")
     # reference: best idealized Bragg onion (Figure 2 / Table S1) at the same design wavelength
-    best = pd.read_csv(OPT_CSV)
+    best = _load_optima()
     for _, ri in intact.iterrows():
         rh = hollow[np.isclose(hollow.design_nm, ri.design_nm)].iloc[0]
         ro = best[np.isclose(best.design_peak_wavelength_nm, ri.design_nm)].iloc[0]
-        lam = int(ri.design_nm); flagged = lam == 850
+        lam = int(ri.design_nm); flagged = False
         C.plot([ri.a, ro.a], [ri.b, ro.b], color="0.5", lw=0.5, ls=(0, (2, 1.5)), zorder=2)
         C.scatter([ro.a], [ro.b], marker="*", s=70, c=[ro.hex], edgecolors=("#C00000" if flagged else "k"),
                   lw=0.8 if flagged else 0.5, zorder=4)
@@ -488,7 +515,7 @@ def fig5(out: Path):
     Dd.set(xlabel="backward integral relative to air hollow, $R_B$", ylabel="forward attenuation vs. air hollow, $A_F$ (dB)")
     Dd.legend(title="melanin-like fill, $n$ = 1.75", loc="upper right")
     ps.panel_label(Dd, "d", x=-0.16, y=1.02)
-    ps.save(fig, out, f"{SCRIPT}:fig5", rel(OPT_CSV, RMAT / "ps_pmma_optima/selected_intact_optima.csv", RMAT / "ps_pmma_hollowing/selected_hollow_geometries.csv",
+    ps.save(fig, out, f"{SCRIPT}:fig5", rel(OPT_CSV, OPT850_CORR, RMAT / "ps_pmma_optima/selected_intact_optima.csv", RMAT / "ps_pmma_hollowing/selected_hollow_geometries.csv",
                                              RMAT / "ps_pmma_melanin_fill/melanin_fill_summary.csv", RMAT / "spectra_long.csv.gz"))
 
 
@@ -704,7 +731,7 @@ def figS9(out: Path):
     sw = sw.merge(sg, on=key, how="left")
     # numerically affected (python-scattnlay m*x = j*pi singularity): isolated spike or eta_C off by > 0.02
     sw["flag"] = (sw.q_collected_geom_max > 1) | ((sw.eta_C - sw.eta_C_corrected).abs() > 0.02)
-    opt = pd.read_csv(OPT_CSV)
+    opt = _load_optima()
     sw["is_opt"] = False
     for _, r in opt.iterrows():
         m = ((sw.design_peak_wavelength_nm == r.design_peak_wavelength_nm) & (sw.n_layers == r.n_layers)
