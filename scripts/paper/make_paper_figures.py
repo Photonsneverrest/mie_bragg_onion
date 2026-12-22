@@ -454,29 +454,29 @@ def fig5(out: Path):
     B.set(xlabel="design wavelength $\\lambda_0$ (nm)", ylabel="radial domains", ylim=(0, 135))
     B.legend(loc="upper right")
     ps.panel_label(B, "b")
-    rm = pd.read_csv(RM_CSV).sort_values("hue_deg")
-    C.plot(np.r_[rm.a_smooth, rm.a_smooth.iloc[0]], np.r_[rm.b_smooth, rm.b_smooth.iloc[0]], color="0.55", lw=0.6, zorder=1)
-    for r in (50, 100, 150):
-        C.add_patch(Circle((0, 0), r, fc="none", ec="0.88", lw=0.4, ls=(0, (2, 2)), zorder=0))
+    # reference: best idealized Bragg onion (Figure 2 / Table S1) at the same design wavelength
+    best = pd.read_csv(OPT_CSV)
     for _, ri in intact.iterrows():
         rh = hollow[np.isclose(hollow.design_nm, ri.design_nm)].iloc[0]
-        hue = float(np.degrees(np.arctan2(ri.b, ri.a)) % 360)
-        loc = _locus_at(rm, hue)
-        C.plot([ri.a, loc.a_smooth], [ri.b, loc.b_smooth], color="0.45", lw=0.5, ls=(0, (2, 1.5)), zorder=2)
-        C.scatter([loc.a_smooth], [loc.b_smooth], marker="*", s=60, c=[loc.hex_smooth], edgecolors="k", lw=0.5, zorder=4)
+        ro = best[np.isclose(best.design_peak_wavelength_nm, ri.design_nm)].iloc[0]
+        lam = int(ri.design_nm); flagged = lam == 850
+        C.plot([ri.a, ro.a], [ri.b, ro.b], color="0.5", lw=0.5, ls=(0, (2, 1.5)), zorder=2)
+        C.scatter([ro.a], [ro.b], marker="*", s=70, c=[ro.hex], edgecolors=("#C00000" if flagged else "k"),
+                  lw=0.8 if flagged else 0.5, zorder=4)
         C.annotate("", xy=(rh.a, rh.b), xytext=(ri.a, ri.b), arrowprops=dict(arrowstyle="->", color="0.3", lw=0.6))
         C.scatter([ri.a], [ri.b], c=[ri.hex], edgecolors="k", s=22, lw=0.5, zorder=3)
         C.scatter([rh.a], [rh.b], facecolors="white", edgecolors=[ri.hex], s=22, lw=0.9, zorder=3)
-        rad = np.hypot(loc.a_smooth, loc.b_smooth)
-        C.text(loc.a_smooth * (1 + 22 / rad), loc.b_smooth * (1 + 22 / rad), f"{int(ri.design_nm)}", fontsize=5.8,
-               ha="center", va="center", bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
-    C.scatter([], [], c="0.5", edgecolors="k", s=18, lw=0.5, label="intact")
-    C.scatter([], [], facecolors="white", edgecolors="0.5", s=18, lw=0.9, label="hollow")
-    C.scatter([], [], marker="*", s=40, c="0.75", edgecolors="k", lw=0.5, label="hue-matched optimal colour")
-    C.plot([], [], color="0.55", lw=0.6, label="Rösch–MacAdam locus")
+        C.annotate(f"{lam}" + ("$^\\dagger$" if flagged else ""), (ro.a, ro.b), xytext=(5, 3), textcoords="offset points",
+                   fontsize=5.8, zorder=5)
+    C.scatter([], [], c="0.5", edgecolors="k", s=18, lw=0.5, label="PS/PMMA intact")
+    C.scatter([], [], facecolors="white", edgecolors="0.5", s=18, lw=0.9, label="PS/PMMA hollow")
+    C.scatter([], [], marker="*", s=45, c="0.75", edgecolors="k", lw=0.5, label="best idealized\nonion (Fig. 2)")
     C.axhline(0, color="0.85", lw=0.4, zorder=0); C.axvline(0, color="0.85", lw=0.4, zorder=0)
-    C.set(xlabel="$a^*$", ylabel="$b^*$", xlim=(-185, 160), ylim=(-150, 155), aspect="equal", adjustable="box")
-    C.legend(loc="lower left", fontsize=5.4, framealpha=0.9, borderaxespad=0.2, handlelength=1.4)
+    pts_a = np.r_[intact.a, hollow.a, best.a]; pts_b = np.r_[intact.b, hollow.b, best.b]
+    pad = 12
+    C.set(xlabel="$a^*$", ylabel="$b^*$", xlim=(pts_a.min() - pad, pts_a.max() + pad + 8),
+          ylim=(pts_b.min() - pad, pts_b.max() + pad), aspect="equal", adjustable="box")
+    C.legend(loc="upper left", bbox_to_anchor=(1.03, 1.0), fontsize=5.6, frameon=False, handlelength=1.4)
     ps.panel_label(C, "c", x=-0.12, y=1.0)
     for d, g in trade.groupby("design_nm"):
         g = g.sort_values("fill_k")
@@ -488,7 +488,7 @@ def fig5(out: Path):
     Dd.set(xlabel="backward integral relative to air hollow, $R_B$", ylabel="forward attenuation vs. air hollow, $A_F$ (dB)")
     Dd.legend(title="melanin-like fill, $n$ = 1.75", loc="upper right")
     ps.panel_label(Dd, "d", x=-0.16, y=1.02)
-    ps.save(fig, out, f"{SCRIPT}:fig5", rel(RM_CSV, RMAT / "ps_pmma_optima/selected_intact_optima.csv", RMAT / "ps_pmma_hollowing/selected_hollow_geometries.csv",
+    ps.save(fig, out, f"{SCRIPT}:fig5", rel(OPT_CSV, RMAT / "ps_pmma_optima/selected_intact_optima.csv", RMAT / "ps_pmma_hollowing/selected_hollow_geometries.csv",
                                              RMAT / "ps_pmma_melanin_fill/melanin_fill_summary.csv", RMAT / "spectra_long.csv.gz"))
 
 
@@ -766,7 +766,7 @@ def figS9(out: Path):
 def toc(out: Path):
     fig, ax = plt.subplots(figsize=(55 * ps.MM, 50 * ps.MM)); ax.set_aspect("equal"); ax.axis("off")
     fig.subplots_adjust(0, 0, 1, 1)
-    specs = [(-1.15, 0.55, LC[470]), (0.0, -0.45, LC[580]), (1.15, 0.55, LC[760])]
+    specs = [(-1.15, 0.55, LC[470]), (0.15, -0.8, LC[580]), (1.15, 0.55, LC[760])]  # green placed so its arrows clear the blue sphere
     for x, y, ca in specs:
         n = 10
         for i in range(n):
@@ -776,7 +776,7 @@ def toc(out: Path):
         ax.add_patch(Circle((x, y), 0.55, fc="none", ec="k", lw=0.5))
         ax.add_patch(FancyArrowPatch((x - 0.95, y + 0.65), (x - 0.5, y + 0.3), arrowstyle="-|>", mutation_scale=6, lw=0.8, color="0.3"))
         ax.add_patch(FancyArrowPatch((x - 0.45, y + 0.35), (x - 0.85, y + 0.85), arrowstyle="-|>", mutation_scale=6, lw=1.2, color=ca))
-    ax.set_xlim(-2.1, 1.9); ax.set_ylim(-1.15, 1.45)
+    ax.set_xlim(-2.1, 1.9); ax.set_ylim(-1.5, 1.45)
     ps.save(fig, out, f"{SCRIPT}:toc", ["schematic, no data"])
 
 
