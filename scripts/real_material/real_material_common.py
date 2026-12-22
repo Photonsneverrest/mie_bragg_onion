@@ -63,7 +63,7 @@ def run_case(*, ps_path, pmma_path, design_nm, n_layers, direction, wavelength_n
         collection_na=float(collection_na), collection_direction=direction,
         integration_quantity_for_colour='q_collected_geom',
         colour_wavelength_min_nm=400.0, colour_wavelength_max_nm=700.0,
-        colour_normalize_input=True, colour_normalization='max',
+        colour_normalize_input=False,  # colours always from the unnormalized Q_back (2026-12-22; earlier runs used 'max')
         layer_substitutions=substitutions, store_full_results=store_full, progress=False)
     return result
 

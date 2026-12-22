@@ -267,8 +267,7 @@ def main() -> None:
         integration_quantity_for_colour=INTEGRATION_QUANTITY_FOR_COLOUR,
         colour_wavelength_min_nm=400.0,
         colour_wavelength_max_nm=700.0,
-        colour_normalize_input=True,
-        colour_normalization="max",
+        colour_normalize_input=False,  # colours always from the unnormalized Q_back
         fixed_geometry_kwargs=FIXED_GEOMETRY_KWARGS,
         store_full_results=False,
         progress=True,

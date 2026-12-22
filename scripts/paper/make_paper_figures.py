@@ -444,17 +444,18 @@ def fig4(out: Path):
 RMAT = WS / "real_material"
 
 
+PSU = P / "ps_pmma_unnormalized"  # colours recomputed without peak normalization (recolour_ps_pmma_unnormalized.py)
+
+
 def _rm_tables():
-    intact = pd.read_csv(RMAT / "ps_pmma_optima/selected_intact_optima.csv").sort_values("design_nm")
-    hollow = pd.read_csv(RMAT / "ps_pmma_hollowing/selected_hollow_geometries.csv").sort_values("design_nm")
-    mel = pd.read_csv(RMAT / "ps_pmma_melanin_fill/melanin_fill_summary.csv")
-    rows = []
-    for _, r in mel.iterrows():
-        ref = hollow[np.isclose(hollow.design_nm, r.design_nm)].iloc[0]
-        rows.append({**r.to_dict(), "A_F_dB": float(-10 * np.log10(r.forward_integral / ref.forward_integral)),
-                     "R_B": float(r.backward_integral / ref.backward_integral),
-                     "dE": float(np.sqrt(sum((r[c] - ref[c]) ** 2 for c in ("L", "a", "b"))))})
-    return intact, hollow, pd.DataFrame(rows)
+    """PS/PMMA tables with colours from the unnormalized Q_back (same convention as Figure 2).
+    Intact designs: stored selection. Hollow geometries: deepest hollowing that passes the stored
+    eligibility criteria with unnormalized colours. Melanin fill: relative to the air-hollow geometry
+    used in the fill sweep."""
+    intact = pd.read_csv(PSU / "selected_intact.csv").sort_values("design_nm")
+    hollow = pd.read_csv(PSU / "selected_hollow.csv").sort_values("design_nm")
+    mel = pd.read_csv(PSU / "melanin_fill.csv")
+    return intact, hollow, mel
 
 
 def fig5(out: Path):
@@ -515,8 +516,8 @@ def fig5(out: Path):
     Dd.set(xlabel="backward integral relative to air hollow, $R_B$", ylabel="forward attenuation vs. air hollow, $A_F$ (dB)")
     Dd.legend(title="melanin-like fill, $n$ = 1.75", loc="upper right")
     ps.panel_label(Dd, "d", x=-0.16, y=1.02)
-    ps.save(fig, out, f"{SCRIPT}:fig5", rel(OPT_CSV, OPT850_CORR, RMAT / "ps_pmma_optima/selected_intact_optima.csv", RMAT / "ps_pmma_hollowing/selected_hollow_geometries.csv",
-                                             RMAT / "ps_pmma_melanin_fill/melanin_fill_summary.csv", RMAT / "spectra_long.csv.gz"))
+    ps.save(fig, out, f"{SCRIPT}:fig5", rel(OPT_CSV, OPT850_CORR, PSU / "selected_intact.csv", PSU / "selected_hollow.csv",
+                                             PSU / "melanin_fill.csv", RMAT / "spectra_long.csv.gz"))
 
 
 # ----------------------------------------------------------------------------------------------
